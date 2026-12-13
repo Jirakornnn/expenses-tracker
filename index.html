@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f4fb">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-content">
+            <div class="brand">
+                <div>
+                    <p class="brand-label">PERSONAL FINANCE</p>
+                    <h1>Expense Tracker</h1>
+                </div>
+            </div>
+            <div class="header-note"><span class="status-dot"></span> A little more clarity, every day</div>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <section class="welcome-row" aria-labelledby="welcome-heading">
+            <div>
+                <p class="eyebrow">YOUR OVERVIEW</p>
+                <h2 id="welcome-heading">Spend with clarity.</h2>
+                <p class="welcome-copy">Keep your everyday expenses in one calm, clear place.</p>
+            </div>
+            <div class="summary-card">
+                <div class="summary-icon" aria-hidden="true">Σ</div>
+                <div>
+                    <p class="summary-label">Total spending</p>
+                    <p class="summary-value">$<span id="total-expense">0.00</span></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel entry-panel" aria-labelledby="add-heading">
+            <div class="panel-heading">
+                <div>
+                    <h2 id="add-heading">Add an expense</h2>
+                    <p>Fill in the details to add it to your list.</p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="field">
+                    <span>Expense name</span>
+                    <input type="text" id="expense-name" placeholder="e.g. Lunch" autocomplete="off">
+                </label>
+                <label class="field">
+                    <span>Amount</span>
+                    <div class="input-with-prefix">
+                        <span aria-hidden="true">$</span>
+                        <input type="number" id="expense-amount" placeholder="0.00" min="0" step="0.01">
+                    </div>
+                </label>
+                <label class="field">
+                    <span>Category</span>
+                    <select id="expense-category">
+                        <option value="" disabled selected>Select category</option>
+                        <option value="Food">Food</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </label>
+                <label class="field">
+                    <span>Date</span>
+                    <input type="date" id="expense-date">
+                </label>
+                <button id="add-expense" class="primary-button" type="button" disabled>
+                    <span>Add expense</span><span aria-hidden="true">↗</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="panel transactions-panel" aria-labelledby="transactions-heading">
+            <div class="transactions-heading">
+                <div class="panel-heading">
+                    <span class="heading-icon list-icon" aria-hidden="true">▤</span>
+                    <div>
+                        <h2 id="transactions-heading">Your expenses</h2>
+                        <p>A simple view of where your money goes.</p>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <label for="category-filter">Category</label>
+                    <select id="category-filter">
+                        <option value="All">All categories</option>
+                        <option value="Food">Food</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Expense</th>
+                            <th scope="col">Amount</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expense-table"></tbody>
+                </table>
+            </div>
+            <div class="panel-footer"><span class="footer-sparkle" aria-hidden="true">✦</span> Your expenses are saved on this device.</div>
+        </section>
+    </main>
+
+    <div id="edit-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="edit-heading" aria-hidden="true">
+        <div class="modal-content">
+            <span class="modal-icon" aria-hidden="true">✎</span>
+            <h2 id="edit-heading">Edit expense</h2>
+            <p class="modal-copy">Update the details below.</p>
+            <label class="field">
+                <span>Expense name</span>
+                <input type="text" id="edit-expense-name" placeholder="Expense name">
+            </label>
+            <label class="field">
+                <span>Amount</span>
+                <div class="input-with-prefix">
+                    <span aria-hidden="true">$</span>
+                    <input type="number" id="edit-expense-amount" placeholder="0.00" min="0" step="0.01">
+                </div>
+            </label>
+            <label class="field">
+                <span>Category</span>
+                <select id="edit-expense-category">
+                    <option value="" disabled>Select category</option>
+                    <option value="Food">Food</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Other">Other</option>
+                </select>
+            </label>
+            <label class="field">
+                <span>Date</span>
+                <input type="date" id="edit-expense-date">
+            </label>
+            <div class="modal-actions">
+                <button class="secondary-button" type="button" onclick="closeModal('edit-modal')">Cancel</button>
+                <button class="primary-button" type="button" id="confirm-edit">Save changes</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="delete-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="delete-heading" aria-hidden="true">
+        <div class="modal-content delete-content">
+            <span class="modal-icon delete-icon" aria-hidden="true">!</span>
+            <h2 id="delete-heading">Delete this expense?</h2>
+            <p class="modal-copy">This expense will be removed from your list.</p>
+            <div class="modal-actions">
+                <button class="secondary-button" type="button" onclick="closeModal('delete-modal')">Keep it</button>
+                <button class="danger-button" type="button" id="confirm-delete">Delete expense</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
